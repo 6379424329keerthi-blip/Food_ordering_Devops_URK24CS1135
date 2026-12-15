@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+{% set token %}<input type="hidden" name="csrf" value="{{session.csrf}}">{% endset %}
+<h1>Restaurants</h1>{% for r in restaurants %}<p><a href="/restaurant/{{r.id}}">{{r.name}}</a>, {{r.address}}</p>{% else %}<p>No restaurants yet.</p>{% endfor %}
+{% if session.admin %}<h2>Add restaurant</h2><form method="post" action="/admin/restaurant">{{token}}<input name="name" placeholder="Name" required><input name="address" placeholder="Address" required><button>Add</button></form>{% endif %}
+{% endblock %}

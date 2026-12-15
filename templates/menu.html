@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+{% set token %}<input type="hidden" name="csrf" value="{{session.csrf}}">{% endset %}
+<h1>{{r.name}}</h1>{% for i in items %}<div class="row"><span><b>{{i.name}}</b><br>{{i.description}}</span><span>₹{{'%.2f'|format(i.price)}}</span>
+<form method="post" action="/cart/add/{{i.id}}">{{token}}<button>Add to cart</button></form></div>{% else %}<p>No food items yet.</p>{% endfor %}
+{% if session.admin %}<h2>Add food item</h2><form method="post" action="/admin/menu/{{r.id}}">{{token}}<input name="name" placeholder="Name" required><input name="description" placeholder="Description"><input name="price" type="number" step="0.01" min="1" placeholder="Price" required><button>Add</button></form>{% endif %}
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+{% set token %}<input type="hidden" name="csrf" value="{{session.csrf}}">{% endset %}
+<h1>Order #{{o.id}}</h1><p>Status: <b>{{o.status}}</b><br>Payment: <b>{{o.payment}}</b><br>Address: {{o.address}}<br>Delivery person: {{o.agent or 'Not assigned'}} {{o.agent_phone or ''}}</p>
+{% for i in items %}<p>{{i.name}} × {{i.qty}} = ₹{{'%.2f'|format(i.price*i.qty)}}</p>{% endfor %}<h2>Total ₹{{'%.2f'|format(o.total)}}</h2>
+{% if o.payment!='Paid' %}<form method="post" action="/order/{{o.id}}/pay">{{token}}<button name="result" value="success">Pay (simulate success)</button><button name="result" value="fail">Simulate failure</button></form>{% endif %}
+{% if session.admin and o.status!='Delivered' %}<h2>Delivery</h2><form method="post" action="/order/{{o.id}}/deliver">{{token}}<input name="agent" placeholder="Delivery person" value="{{o.agent or ''}}"><input name="phone" placeholder="Phone" value="{{o.agent_phone or ''}}"><button>Move to next status</button></form>{% endif %}
+{% endblock %}

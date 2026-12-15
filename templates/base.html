@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Food Ordering</title><link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+{% set token %}<input type="hidden" name="csrf" value="{{session.csrf}}">{% endset %}
+<nav><a href="/">Restaurants</a>{% if session.uid %}<a href="/cart">Cart</a><a href="/orders">Orders</a><a href="/profile">Profile</a>
+<form method="post" action="/logout">{{token}}<button>Log out</button></form>{% else %}<a href="/login">Log in</a><a href="/register">Register</a>{% endif %}</nav>
+<main>{% for m in get_flashed_messages() %}<p class="msg">{{m}}</p>{% endfor %}{% block body %}{% endblock %}</main>

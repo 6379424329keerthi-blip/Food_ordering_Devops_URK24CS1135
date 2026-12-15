@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+{% set token %}<input type="hidden" name="csrf" value="{{session.csrf}}">{% endset %}
+<h1>Cart</h1>{% for i in rows %}<div class="row"><b>{{i.name}}</b><span>₹{{'%.2f'|format(i.total)}}</span>
+<form method="post" action="/cart/update/{{i.id}}">{{token}}<input type="number" name="qty" min="0" max="20" value="{{i.qty}}"><button>Update</button></form>
+<form method="post" action="/cart/update/{{i.id}}">{{token}}<input type="hidden" name="qty" value="0"><button>Remove</button></form></div>{% else %}<p>Your cart is empty.</p>{% endfor %}
+{% if rows %}<h2>Total ₹{{'%.2f'|format(total)}}</h2><form method="post" action="/order/place">{{token}}<input name="address" placeholder="Delivery address" required><button>Place order</button></form>{% endif %}
+{% endblock %}

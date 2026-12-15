@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+{% set token %}<input type="hidden" name="csrf" value="{{session.csrf}}">{% endset %}
+<h1>{{mode|title}}</h1><form method="post" class="stack">{{token}}
+{% if mode!='login' %}<input name="name" placeholder="Name" value="{{user.name if user}}" required>
+<input name="phone" placeholder="Phone" value="{{user.phone or '' if user}}"><input name="address" placeholder="Address" value="{{user.address or '' if user}}">{% endif %}
+{% if mode!='profile' %}<input type="email" name="email" placeholder="Email" required><input type="password" name="password" placeholder="Password" required>{% endif %}
+<button>{{'Save' if mode=='profile' else mode|title}}</button></form>
+{% endblock %}
